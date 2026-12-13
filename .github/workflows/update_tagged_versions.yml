@@ -15,6 +15,9 @@ jobs:
       PR_BRANCH_PREFIX: feat/update-tagged_versions
       YAML_URL: https://download.breitbandmessung.de/bbm/latest-linux.yml
       BASE_URL: https://download.breitbandmessung.de/bbm
+    permissions:
+      contents: write
+      pull-requests: write
 
     steps:
       - name: clone
