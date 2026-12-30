@@ -38,7 +38,14 @@ RUN ARCH="${TARGETARCH:-$(dpkg --print-architecture)}" && \
 
 # Generate and install favicons.
 RUN APP_ICON_URL=https://web.archive.org/web/20260930161239if_/https://breitbandmessung.de/public/images/appicon-512.png && \
-    install_app_icon.sh "$APP_ICON_URL"
+    mkdir -p /tmp/curl-config && \
+    printf '%s\n' \
+      'user-agent = "Mozilla/5.0 (X11; Linux $(uname -m)) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"' \
+      'retry = 5' \
+      'retry-delay = 5' \
+      > /tmp/.curlrc && \
+    CURL_HOME=/tmp install_app_icon.sh "$APP_ICON_URL" && \
+    rm -f /tmp/.curlrc
 
 # Add files.
 COPY rootfs/ /
